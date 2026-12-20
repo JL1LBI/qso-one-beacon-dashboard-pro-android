@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD Pro — QSO One Beacon Dashboard PRO for Android</title>
+<meta name="description" content="QSO One Beaconの複数ルームをスマホで同時モニター。BD Proは、入室のきっかけを見つけやすくするAndroid用補助アプリです。">
+<style>
+  :root{--bg:#0b1620;--card:#12222f;--header:#162a3a;--border:#24465c;--text:#e8f1f5;--sub:#9db4c0;--accent:#35c4d8;--green:#37d67a;--blue:#1e9bf0}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.8}
+  .wrap{max-width:960px;margin:0 auto;padding:32px 20px 64px}
+  .pill{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:2px 14px;color:var(--accent);font-size:13px}
+  h1{font-size:40px;margin:14px 0 4px;letter-spacing:.02em}
+  .sub{color:var(--sub);margin:0 0 24px}
+  .hero{display:grid;grid-template-columns:1fr 300px;gap:36px;align-items:start}
+  @media(max-width:720px){.hero{grid-template-columns:1fr}}
+  .shot{width:100%;border-radius:24px;border:1px solid var(--border);display:block}
+  .btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:12px 26px;margin:8px 10px 8px 0}
+  .btn.ghost{background:var(--header);border:1px solid var(--border);color:var(--text)}
+  h2{font-size:22px;margin:44px 0 12px;color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+  .card b{color:var(--green)}
+  .card p{margin:6px 0 0;color:var(--sub);font-size:14px}
+  footer{margin-top:56px;color:var(--sub);font-size:13px;border-top:1px solid var(--border);padding-top:18px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="pill">有志による非公式アプリ</span>
+  <h1>BD Pro</h1>
+  <p class="sub">QSO One Beacon Dashboard PRO for Android</p>
+  <div class="hero">
+    <div>
+      <p>QSO One Beaconの複数ルームを、スマホで同時モニターするための補助アプリです。Japan、Japan-XなどのルームとXLXリフレクターを一画面に並べて、在室者と会話の様子を見渡せます。「今、入ってみようかな」という入室のきっかけを見つけやすくするための画面です。</p>
+      <a class="btn" href="https://github.com/JL1LBI/qso-one-beacon-dashboard-pro-android/releases/latest">最新版をダウンロード（GitHub）</a>
+      <a class="btn ghost" href="https://github.com/JL1LBI/qso-one-beacon-dashboard-pro-android">GitHubリポジトリ</a>
+      <p style="color:var(--sub);font-size:14px">APKを直接インストールする形で配布しています。アプリ起動時に新しいバージョンを確認し、アップデートがあればお知らせします。</p>
+    </div>
+    <img class="shot" src="screenshot.jpg" alt="BD Proの画面。Japan、Japan-X、JP-Izumo_Room、JP-Kochi、XLX052のカードが並んでいる">
+  </div>
+
+  <h2>できること</h2>
+  <div class="grid">
+    <div class="card"><b>複数ルーム同時モニター</b><p>スロット制で、Beaconルーム・XLXリフレクター・OFFを自由に組み合わせて並べられます。ルームはサーバーのカタログから選択できます。</p></div>
+    <div class="card"><b>会話中がひと目で分かる</b><p>発話中の局を点滅表示。在室者・聴取者数、接続品質、帯域や応答速度などのテレメトリも表示します。</p></div>
+    <div class="card"><b>交信成立の通知</b><p>2者の会話の往復を検知して、Androidの通知とTriple Pip電子音でお知らせします。画面を消していても気づけます。</p></div>
+    <div class="card"><b>モニター局の入室通知</b><p>気になる局をモニター局に登録すると、入室・在籍を通知します。</p></div>
+    <div class="card"><b>ワンタップ入室</b><p>「入室」ボタンでQSO Oneアプリを直接起動。その際このアプリ側は自動で全ミュートし、声の回り込みを防ぎます。</p></div>
+    <div class="card"><b>音量・ミュートの細かな制御</b><p>ルームごとの音量、全ミュート、局ごとの個別ミュートに対応しています。</p></div>
+    <div class="card"><b>XLXリフレクター表示</b><p>モジュール別の在室局と「最後に受信した局」を表示します。ダッシュボードURLは変更できます。</p></div>
+    <div class="card"><b>カラーテーマ</b><p>画面の色合いをテーマから選べます。常時点灯モードもあります。</p></div>
+    <div class="card"><b>QRZ・Google検索</b><p>コールサイン横のQ／Gボタンから、QRZ.comとGoogle検索へすぐ飛べます。</p></div>
+  </div>
+
+  <h2>使い方</h2>
+  <p>初回起動時に、画面左上に表示する自分の識別子（コールサイン）を入力してください。ルーム名をタップするとルーム選択が開き、右下の「＋」で枠を追加できます。カードをタップすると在室者の詳細が開きます。</p>
+  <p>通知は現在、アプリ起動中のみ対応しています（プッシュ通知は将来課題です）。</p>
+
+  <h2>関連リンク</h2>
+  <p><a href="https://jl1lbi.github.io/qso-one-beacon-dashboard-pro/">QSO One Beacon Dashboard PRO（Windows版）</a><br>
+  <a href="https://qso1.net/beacon">QSO One Beacon（Web版）</a></p>
+
+  <footer>
+    BD ProはJL1LBIによる有志の非公式アプリです。QSO One公式のアプリではありません。<br>
+    JL1LBi, 73&amp;88
+  </footer>
+</div>
+</body>
+</html>
