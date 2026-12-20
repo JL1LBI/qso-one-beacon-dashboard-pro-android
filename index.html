@@ -25,6 +25,36 @@
   .card p{margin:6px 0 0;color:var(--sub);font-size:14px}
   footer{margin-top:56px;color:var(--sub);font-size:13px;border-top:1px solid var(--border);padding-top:18px}
   a{color:var(--accent)}
+
+  .demonote{color:#9db4c0;font-size:13px;line-height:1.7}
+  .phone{background:#0b1620;border:1px solid #24465c;border-radius:28px;padding:14px;margin-top:16px}
+  .top{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+  .id{background:#000;border:1px solid #24465c;border-radius:8px;padding:6px 12px;color:#35c4d8;font-weight:bold}
+  .pillbtn{border-radius:8px;padding:7px 14px;font-size:13px;font-weight:bold;border:1px solid #24465c;background:#162a3a;color:#e8f1f5;cursor:pointer}
+  .green{background:#2e9e5b;color:#fff;border:none}
+  .card{background:#12222f;border:1px solid #2c5f46;border-radius:14px;padding:14px;margin-bottom:12px}
+  .card.speaking{border-color:#ffb84d;animation:blink 1s infinite alternate}
+  @keyframes blink{from{box-shadow:0 0 0 rgba(255,184,77,0)}to{box-shadow:0 0 14px rgba(255,184,77,.55)}}
+  .row{display:flex;align-items:center;gap:10px}
+  .name{font-size:19px;font-weight:bold;cursor:pointer;flex:1}
+  .dot{width:8px;height:8px;border-radius:50%;background:#37d67a;display:inline-block}
+  .sub{color:#9db4c0;font-size:13px;margin-top:2px;cursor:pointer}
+  .vol{background:#162a3a;border:1px solid #24465c;border-radius:8px;padding:7px 10px;font-size:13px;cursor:pointer;color:#e8f1f5}
+  .vol.off{color:#ff7a7a;border-color:#7a3434}
+  .enter{background:#1e9bf0;color:#fff;border:none;border-radius:8px;padding:9px 18px;font-weight:bold;cursor:pointer}
+  .talk{background:rgba(255,184,77,.15);border:1px solid #ffb84d;border-radius:8px;padding:6px 10px;margin-top:10px;font-size:14px;display:none}
+  .detail{display:none;margin-top:10px}
+  .person{display:flex;align-items:center;gap:8px;background:#162a3a;border-radius:8px;padding:8px 10px;margin-bottom:6px}
+  .person b{flex:1}
+  .qg{border:1px solid #24465c;background:#12222f;border-radius:6px;padding:3px 9px;font-weight:bold;cursor:pointer}
+  .q{color:#35c4d8}.g{color:#37d67a}
+  .star{cursor:pointer;color:#9db4c0;font-size:18px}
+  .star.on{color:#ffd54f}
+  .tech{color:#7d97a5;font-size:11px;line-height:1.6;margin-top:8px}
+  .bottom{display:flex;justify-content:space-around;background:#162a3a;border-radius:12px;padding:10px 4px;font-size:12px;color:#9db4c0;margin-top:4px}
+  .banner{display:none;background:#162a3a;border:1px solid #ffd54f;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+  a{color:#35c4d8}
+
 </style>
 </head>
 <body>
@@ -60,8 +90,19 @@
   <p>通知は現在、アプリ起動中のみ対応しています（プッシュ通知は将来課題です）。</p>
 
   <h2>ちょっと触ってみよう</h2>
-  <p>インストール前に、画面の雰囲気をブラウザで試せるデモを用意しました。カードの展開やミュート、会話中の表示を触ってみてください。</p>
-  <a class="btn" href="demo.html">デモサイトを開く</a>
+  <p>インストール前に、画面の雰囲気をこのページで試せるデモ（モック／サンプル画面）を用意しました。実際のルームには接続していません。カードをタップして詳細を開いたり、音量ボタンを押したり、☆でモニター局に登録したりできます。数秒ごとに、誰かが話し始めます。</p>
+<div class="phone">
+    <div class="banner" id="banner"></div>
+    <div class="top">
+      <span class="id">JL1LBI</span>
+      <button class="pillbtn green" onclick="closeAll()">全て閉じる</button>
+      <button class="pillbtn" onclick="cycleTheme()">カラー</button>
+      <span style="flex:1"></span><span>💡</span>
+    </div>
+    <div id="cards"></div>
+    <div class="bottom"><span>🔊 全ミュート</span><span id="watchCount">☆ モニター局 0</span><span>🔇 個別ミュート</span><span>⚙ 設定</span></div>
+  </div>
+  
 
   <h2>アップデート機能があります</h2>
   <p>BD PROにはアップデート機能があります。アプリ起動時にGitHub Releasesで新しいバージョンを確認し、アップデートがあれば「アップデートがあります。Githubへどうぞ」とお知らせします。細かな表示の直しや機能追加は、この仕組みで少しずつ配っていく予定です。</p>
@@ -69,6 +110,12 @@
   <h2>お願いと、設計上の約束</h2>
   <p>通知に関する許可をお願いします。交信成立やモニター局の入室を、画面を見ていないときにもお知らせするために、Androidの通知許可が必要です。初回起動時や設定画面から許可してください。</p>
   <p>あなたの情報は一切収集していません。これは設計上の約束です。BD PROは、利用者の個人情報や利用状況を開発者へ送信する仕組みを持っていません。設定やモニター局の登録は、すべてあなたのスマホの中だけに保存されます。</p>
+
+  <h2>ダウンロードする局長さんへお願い（インストール時の設定）</h2>
+  <p>BD PROはPlayストア経由ではなく、APKファイルを直接インストールする形（サイドローディング）で配布しています。そのため、Androidの標準設定ではそのままではインストールできず、簡単な許可設定が必要です。</p>
+  <p>手順は次のとおりです。APKをダウンロードして開くと、「この提供元からのインストールは許可されていません」といった表示が出ることがあります。その場合は「設定」へ進み、ダウンロードに使ったアプリ（ブラウザやファイルマネージャーなど）に対して「不明なアプリのインストール」を許可してください。許可したあと、もう一度APKを開けばインストールできます。</p>
+  <p>途中でPlayプロテクトの警告が出る場合がありますが、これはPlayストア以外から入れるアプリ全般に出る確認です。内容を確認して進めてください。</p>
+  <p>許可はアプリごとに設定されるので、一度許可すれば次回のアップデートでも同じ手順で入れられます。不安な場合は、インストール後にその許可をオフに戻しても構いません。</p>
 
   <h2>皆さんにお願い：フィードバックをください</h2>
   <p>BD PROを使ってみた感想や、不具合・改善の要望をぜひお寄せください。</p>
@@ -88,5 +135,49 @@
     JL1LBi, 73&amp;88
   </footer>
 </div>
+<script>
+const rooms=[
+ {name:'Japan 🇯🇵',people:['JR2FBN','7K3WNX','JA2SAD'],listeners:7,tech:'ID: place-c-jp | オンライン | サーバー5'},
+ {name:'Japan-X',people:['JN1PTN','JL1LBI'],listeners:7,tech:'ID: r-7bad2a17 | オンライン | サーバー4 | 主催:JL1LBI'},
+ {name:'JP-Izumo_Room',people:['JA4CLM'],listeners:7,tech:'ID: r-d8ec56c3 | オンライン'},
+ {name:'JP-Kochi',people:['JH6WFP'],listeners:6,tech:'ID: r-c37428b9 | オンライン'},
+ {name:'XLX052',people:['PA7LIM-A','JR3DJZ-J','JL3ZIN-Q'],listeners:null,tech:'最後に受信した局: W1LA [B]',xlx:true}
+];
+const watched=new Set(); let theme=0;
+const themes=[['#0b1620','#12222f'],['#1a1030','#251845'],['#0d2018','#14301f'],['#2a1408','#3d1e0c']];
+function render(){
+  const c=document.getElementById('cards'); c.innerHTML='';
+  rooms.forEach((r,i)=>{
+    const d=document.createElement('div'); d.className='card'; d.id='card'+i;
+    d.innerHTML=`
+      <div class="row"><span class="dot"></span><span class="name" onclick="toggle(${i})">${r.name} ▾</span>
+      ${r.xlx?'<button class="enter">Webを開く</button>':`<button class="vol" id="vol${i}" onclick="mute(${i})">🔊 80%</button><button class="enter" onclick="enterRoom('${r.name}')">入室</button>`}</div>
+      <div class="sub" onclick="toggle(${i})">${r.xlx?`在室人数 ${r.people.length+4}`:`参加者 ${r.people.length} / 聴取者 ${r.listeners}`} <span id="arrow${i}">▼詳細</span></div>
+      <div class="talk" id="talk${i}"></div>
+      <div class="detail" id="detail${i}">
+        ${r.people.map(p=>`<div class="person"><span class="star ${watched.has(p)?'on':''}" onclick="watch('${p}')">★</span><b>${p}</b><button class="qg q" onclick="banner('QRZ.comで ${p} を開きます（デモ）')">Q</button><button class="qg g" onclick="banner('Googleで ${p} を検索します（デモ）')">G</button></div>`).join('')}
+        <div class="tech">${r.tech}</div>
+      </div>`;
+    c.appendChild(d);
+  });
+  document.getElementById('watchCount').textContent='☆ モニター局 '+watched.size;
+}
+function toggle(i){const d=document.getElementById('detail'+i);const open=d.style.display==='block';d.style.display=open?'none':'block';document.getElementById('arrow'+i).textContent=open?'▼詳細':'▲詳細';}
+function closeAll(){rooms.forEach((_,i)=>{document.getElementById('detail'+i).style.display='none';document.getElementById('arrow'+i).textContent='▼詳細';});}
+function mute(i){const b=document.getElementById('vol'+i);const off=b.classList.toggle('off');b.textContent=off?'🔇 OFF':'🔊 80%';}
+function enterRoom(name){banner('「'+name+'」へ入室します。BD PRO側は自動で全ミュートしました（デモ）');rooms.forEach((_,i)=>{const b=document.getElementById('vol'+i);if(b){b.classList.add('off');b.textContent='🔇 OFF';}});}
+function watch(p){watched.has(p)?watched.delete(p):watched.add(p);render();banner(watched.has(p)?p+' をモニター局に登録しました':p+' の登録を解除しました');}
+function banner(msg){const b=document.getElementById('banner');b.textContent=msg;b.style.display='block';clearTimeout(b._t);b._t=setTimeout(()=>b.style.display='none',4200);}
+function cycleTheme(){theme=(theme+1)%themes.length;document.querySelector('.phone').style.background=themes[theme][0];document.querySelectorAll('.card').forEach(c=>c.style.background=themes[theme][1]);banner('カラーテーマを切り替えました（デモ）');}
+function speak(){
+  rooms.forEach((r,i)=>{document.getElementById('card'+i).classList.remove('speaking');document.getElementById('talk'+i).style.display='none';});
+  const i=Math.floor(Math.random()*4); const p=rooms[i].people[Math.floor(Math.random()*rooms[i].people.length)];
+  document.getElementById('card'+i).classList.add('speaking');
+  const t=document.getElementById('talk'+i); t.textContent='会話中: '+p; t.style.display='block';
+  if(watched.has(p)) banner('モニター局 '+p+' が「'+rooms[i].name+'」で話しています');
+  setTimeout(speak, 3500+Math.random()*3500);
+}
+render(); setTimeout(speak,1200);
+</script>
 </body>
 </html>
