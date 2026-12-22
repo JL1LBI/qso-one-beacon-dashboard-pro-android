@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QSO One（qso1）とは？スマホ無線・Beacon入門｜料金・免許・使い方</title>
+<meta name="description" content="QSO One（qso1）とは、スマートフォンやPCでアマチュア無線の交信ができるVoIPアプリです。Beaconルーム、料金、免許・コールサイン、聴くだけ参加、QSO One Award 2027まで解説します。">
+<meta property="og:title" content="QSO One（qso1）とは？スマホ無線・Beacon入門">
+<meta property="og:description" content="無線機がなくても、免許とコールサインがあればスマホで日本全国・世界中と交信。">
+<style>body{margin:0;background:#08131c;color:#e8f1f5;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.8}main{max-width:860px;margin:auto;padding:24px 18px 64px}h1{font-size:32px;line-height:1.3}h2{margin-top:36px;border-left:5px solid #ffc83d;padding-left:10px}a{color:#35c4d8}.card{background:#12222f;border:1px solid #24465c;border-radius:16px;padding:18px;margin:16px 0}.btn{display:inline-block;background:#ffc83d;color:#111;font-weight:bold;padding:10px 18px;border-radius:10px;text-decoration:none;margin:6px 6px 6px 0}.demo{background:#0b1620;border:1px solid #24465c;border-radius:20px;padding:16px}.room{display:flex;justify-content:space-between;align-items:center;background:#12222f;border:1px solid #2c5f46;border-radius:12px;padding:12px;margin:10px 0}.room.speaking{border-color:#ffb84d;box-shadow:0 0 14px rgba(255,184,77,.45)}button{background:#1e9bf0;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:bold;cursor:pointer}.small{color:#9db4c0;font-size:14px}</style></head>
+<body><main>
+<p class="small">有志による非公式解説｜JL1LB𝑖 素人無銭家</p>
+<h1>QSO One（qso1）とは？<br>スマホ無線・Beacon入門</h1>
+<p>QSO Oneは、スマートフォンやPCにインストールして、アマチュア無線の交信ができるアプリです。高価な無線機がなくても、有効なアマチュア無線免許と自分のコールサインがあれば、日本全国・世界中の局と話ができます。</p>
+<p><a class="btn" href="https://qso1.net/">QSO One公式サイト</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.qsoone.qso_one">Google Play</a></p>
+<h2>Beaconルームとは</h2>
+<p>Beaconは、QSO Oneの中の交信ルームです。Japan、Japan-X、JP-Izumo、JP-Kochiなどの日本向けルームがあり、入室してCQを出したり、誰かのCQに応答したりできます。聴くだけの参加もできます。</p>
+<h2>ちょっと触ってみよう（デモ）</h2>
+<div class="demo" id="demo">
+<div class="room" data-room="Japan"><span><b>Japan</b><br><span class="small">7K3WNX・JA4CLM が在籍</span></span><button onclick="enterRoom(this,'Japan')">入室</button></div>
+<div class="room speaking" data-room="Japan-X"><span><b>Japan-X</b><br><span class="small">JR7RFF が交信中</span></span><button onclick="enterRoom(this,'Japan-X')">入室</button></div>
+<div class="room" data-room="JP-Izumo"><span><b>JP-Izumo</b><br><span class="small">聴くだけ参加OK</span></span><button onclick="enterRoom(this,'JP-Izumo')">入室</button></div>
+<p id="msg" class="small">※これはデモ画面です。実際の交信はQSO Oneアプリで行います。</p>
+</div>
+<script>function enterRoom(b,n){document.getElementById('msg').textContent=n+'ルームのデモです。実際はQSO Oneアプリを起動して入室します。'}</script>
+<h2>料金は？</h2><p>基本利用は無料で始められます。詳細や有料機能の有無は公式サイトでご確認ください。</p>
+<h2>免許は必要？</h2><p>スマホ単体でも、交信には有効なアマチュア無線免許とコールサインが必要です。「無線機がいらない」と「無免許でよい」は別の話です。FPVドローンのために免許を取った方も、そのコールサインで交信の趣味を広げられます。</p>
+<h2>もっと便利にモニターする</h2>
+<div class="card"><p>Beaconの各ルームを一覧でモニターできる companion tool があります。</p>
+<p><a href="https://jl1lbi.github.io/qso-one-beacon-dashboard-pro/">Dashboard PRO（Windows）</a>／<a href="https://jl1lbi.github.io/qso-one-beacon-dashboard-pro-android/">BD PRO（Android）</a></p></div>
+<h2>QSO One Award 2027</h2>
+<div class="card"><p><b>2027年1月1日 日本時間 朝9時（00:00 UTC）開始</b>。JR7RFF Kumaさんが開催する、交信賞・受信賞・年間ランキング・DX部門のアワードです。聴くだけでも参加できます。開発者のKD8JKK Frankさんも応援してくれています。</p>
+<p><a class="btn" href="https://jl1lbi.github.io/qso-one-award-2027/">Award詳細はこちら</a></p>
+<p>Japan-Xルームでお待ちしています。</p></div>
+<p class="small">本ページは有志による非公式解説です。QSO One公式ではありません。</p>
+</main></body></html>
